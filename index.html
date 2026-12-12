@@ -1,0 +1,458 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Non-commercial Chess Engine</title>
+
+    <style>
+      * {
+        font-family: Arial, sans-serif;
+      }
+      body {
+        background-color: #000000;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0;
+      }
+      header {
+        margin: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #000000;
+        padding: 20px 20px;
+        position: fixed;
+        top: 0;
+        box-sizing: border-box;
+      }
+
+      h2 {
+        font-size: 30px;
+      }
+      p {
+        font-size: 20px;
+      }
+
+      header > nav {
+        display: flex;
+        gap: 30px;
+      }
+      header > nav > a {
+        color: white;
+        font-size: 20px;
+      }
+      header > nav > a:hover {
+        color: yellow;
+        cursor: pointer;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr;
+        margin: 20px;
+        gap: 16px;
+        padding-top: 120px;
+        box-sizing: border-box;
+      }
+
+      main > div {
+        padding: 20px 20px;
+        border-radius: 2rem;
+      }
+      main > div,
+      .products > div {
+        scroll-margin-top: 120px;
+      }
+
+      main > div:nth-child(even) {
+        background-color: #464646;
+        color: white;
+      }
+      main > div:nth-child(odd) {
+        background-color: #232323;
+        color: white;
+      }
+      .preferr {
+        padding: 20px 20px;
+      }
+      .prefer {
+        border: 2px solid yellow;
+        border-radius: 1rem;
+        padding: 20px 20px;
+        margin: 10px;
+      }
+      .box {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 10px;
+      }
+      .box > div {
+        flex: 1 1 240px;
+        min-width: 0;
+      }
+      .box > div {
+        border-radius: 1rem;
+        padding: 20px 20px;
+        background-color: #585858;
+      }
+      .preferr > p > strong,
+      .prefer > p > em {
+        color: gold;
+      }
+      .products {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 10px;
+      }
+      .products > div {
+        flex: 1 1 260px;
+        min-width: 0;
+        border: 2px solid gold;
+        border-radius: 1rem;
+        padding: 20px 20px;
+        overflow-wrap: anywhere;
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .menu {
+        position: relative;
+      }
+
+      .menu > a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 15px;
+      }
+
+      .dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #232323;
+        min-width: 250px;
+        padding: 15px;
+        border-radius: 10px;
+        z-index: 10;
+      }
+
+      .dropdown a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 15px;
+      }
+
+      .dropdown a:hover {
+        background-color: #464646;
+        color: gold;
+      }
+
+      .menu:hover .dropdown,
+      .menu:focus-within .dropdown {
+        display: block;
+      }
+      html {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      html::-webkit-scrollbar {
+        display: none;
+      }
+      .box11 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .box11 > div {
+        flex: 1 1 230px;
+        min-width: 0;
+        padding: 20px 20px;
+        border: 2px solid gold;
+        border-radius: 1rem;
+        overflow-wrap: anywhere;
+      }
+      .box11 > div > h3 {
+        color: gold;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Keep the landing page usable on tablets and phones. */
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+          padding: 12px;
+        }
+        .navbar {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 10px 18px;
+        }
+        .menu > a {
+          display: inline-block;
+          font-size: 16px;
+          padding: 8px;
+        }
+        .dropdown {
+          min-width: 190px;
+          padding: 8px;
+        }
+        .dropdown a {
+          padding: 10px;
+        }
+        main {
+          margin: 12px;
+          padding-top: 150px;
+        }
+        main > div {
+          padding: 16px;
+        }
+        h2 {
+          font-size: 26px;
+        }
+        p {
+          font-size: 17px;
+          line-height: 1.5;
+        }
+        .products,
+        .box,
+        .box11 {
+          margin: 8px 0;
+        }
+        .preferr > a > button {
+          width: calc(100% - 20px) !important;
+          font-size: 20px !important;
+        }
+      }
+
+      @media (max-width: 420px) {
+        main {
+          padding-top: 165px;
+        }
+        .menu > a {
+          font-size: 14px;
+          padding: 6px;
+        }
+        h2 {
+          font-size: 23px;
+        }
+        p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="menu">
+          <a href="#">Products</a>
+          <div class="dropdown">
+            <a href="#smrtml">SMARTmail</a>
+            <a href="#19817271">Chess Engine</a>
+            <a href="#StrawberryGPT">StrawberryGPT</a>
+            <a href="#SMARTfinder">SMARTfinder</a>
+          </div>
+        </div>
+
+        <div class="menu">
+          <a href="#Insights">Insights</a>
+        </div>
+        <div class="menu">
+          <a href="https://www.youtube.com/@moosegameking123" target="_blank"
+            >Subscribe To My YouTube Channel</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div>
+        <h2>Our goal</h2>
+        <p>
+          <strong style="color: gold"
+            >Bridging the gap between technology and expertise</strong
+          >
+        </p>
+      </div>
+      <div>
+        <h2>Our Products</h2>
+        <div class="products">
+          <div id="smrtml">
+            <h3>SMARTmail</h3>
+            <p>Coming soon.</p>
+          </div>
+          <div id="19817271">
+            <h3>Chess Engine</h3>
+            <p>
+              <strong style="color: gold">Intelligence beyond the board.</strong
+              ><br /><br />19817271 is a chess engine designed for strategic
+              chess. With an emphasis on computational analysis, strategic
+              evaluation and intelligent decision-making, 19817271 aims to
+              deliver sophisticated gameplay and challenging opponents.
+            </p>
+
+            <section id="installation">
+              <h2>Installation Guide</h2>
+
+              <p>
+                Follow these steps to download and run 19817271 Chess Engine on
+                Windows.
+              </p>
+
+              <h3>System Requirements</h3>
+              <ul>
+                <li>Windows 10 or later</li>
+                <li>64-bit Windows system</li>
+                <li>Internet connection for downloading</li>
+              </ul>
+
+              <h3>Installation Steps</h3>
+              <ol>
+                <li>
+                  <strong>Download</strong><br />
+                  Download the latest Windows release from the official GitHub
+                  Releases page.
+                </li>
+                <li>
+                  <strong>Extract the ZIP file</strong><br />
+                  Right-click the downloaded ZIP file and select "Extract All".
+                </li>
+                <li>
+                  <strong>Keep the executables together</strong><br />
+                  Make sure board.exe and chessengine.exe are in the same
+                  folder. Do not separate them.
+                </li>
+                <li>
+                  <strong>Launch the application</strong><br />
+                  Double-click board.exe to start 19817271 Chess Engine.
+                </li>
+              </ol>
+
+              <h3>Important Notes</h3>
+              <ul>
+                <li>
+                  Do not move or rename chessengine.exe independently of
+                  board.exe.
+                </li>
+                <li>
+                  If Windows displays a security warning, verify that you
+                  downloaded the release from the official repository before
+                  deciding whether to run it.
+                </li>
+                <li>
+                  No separate Python installation is required when using the
+                  packaged executable.
+                </li>
+              </ul>
+            </section>
+
+            <a
+              href="https://github.com/bharr4319-arch/SMARTALGO-CHESS-ENGINE/releases/download/v1.0.0/programs.zip"
+              ><button
+                style="
+                  color: blue;
+                  background-color: gold;
+                  border-radius: 1rem;
+                  padding: 10px;
+                  cursor: pointer;
+                  width: 100%;
+                "
+              >
+                Download<br /><small>Windows x64</small>
+              </button></a
+            >
+          </div>
+          <div id="StrawberryGPT">
+            <h3>StrawberryGPT</h3>
+            <p>Coming soon.</p>
+          </div>
+          <div id="SMARTfinder">
+            <h3>SMARTfinder</h3>
+            <p>Coming soon.</p>
+          </div>
+          <div>
+            <h3><i style="color: gold">More products soon...</i></h3>
+          </div>
+        </div>
+      </div>
+
+      <div id="team">
+        <h2>Our team</h2>
+        <p>Team profiles coming soon.</p>
+      </div>
+
+      <div id="Insights">
+        <h2>Insights</h2>
+        <p>
+          Exploring emerging technologies, technological advancements and the
+          ideas shaping the future of intelligent computing.
+        </p>
+        <div class="box11">
+          <div>
+            <h3>Artificial Intelligence – Beyond Automation</h3>
+            <p>
+              <strong>Artificial Intelligence</strong> is transforming
+              industries by enabling systems to perform complex tasks, recognise
+              patterns and support intelligent decision-making. Its evolution is
+              opening new possibilities in automation, productivity and
+              problem-solving.
+            </p>
+          </div>
+          <div>
+            <h3>Agentic AI – The Next Evolution</h3>
+            <p>
+              <strong>Agentic AI</strong> represents a shift towards autonomous
+              systems capable of planning tasks, making decisions and executing
+              multi-step workflows. It introduces new possibilities for
+              intelligent software and automated processes.
+            </p>
+          </div>
+          <div>
+            <h3>Multilingual AI – Breaking Language Barriers</h3>
+            <p>
+              <strong>Multilingual AI</strong> aims to make technology more
+              accessible by enabling machines to understand and generate content
+              across different languages. Advancements in language models can
+              help bridge communication gaps and expand digital accessibility.
+            </p>
+          </div>
+          <div>
+            <h3>Game Engines – Intelligence and Computation</h3>
+            <p>
+              <strong>Game engines</strong> combine algorithms, computational
+              efficiency and strategic decision-making. Search techniques,
+              optimisation and artificial intelligence are essential in
+              developing systems capable of handling complex games and
+              simulations.
+            </p>
+          </div>
+          <div>
+            <h3>Responsible AI – Innovation with Accountability</h3>
+            <p>
+              <strong>Responsible AI</strong> focuses on developing intelligent
+              systems with transparency, reliability, fairness and
+              accountability. Technological progress must be accompanied by
+              careful consideration of its potential impact on society.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
